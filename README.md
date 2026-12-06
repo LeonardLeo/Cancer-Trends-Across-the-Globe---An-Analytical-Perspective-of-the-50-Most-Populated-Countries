@@ -79,7 +79,15 @@ A risk factor is something associated with a greater chance of an outcome. Estab
 
 The association analysis uses Pearson correlation, a number between minus one and plus one. A positive value means the two variables tend to increase together, a negative value means they tend to move in opposite directions, and a value near zero means there is little linear relationship in the recorded values. A value near zero does not rule out nonlinear patterns. The analysis also groups records by the supplied risk factor labels and calculates their descriptive means.
 
-The results are saved as a table and a chart. The chart uses the full correlation scale so that very small relationships do not appear larger than they are. There is no attempt to infer medical effects, estimate individual risk or treat repeated records as independent patient observations.
+The results are saved as a table and a chart. The chart uses the full correlation scale so that very small relationships do not appear larger than they are.
+
+![Correlation matrix calculated from the complete original dataset](docs/correlations.svg)
+
+The largest absolute correlation was 0.006740, between the recorded obesity and prevalence fields. The next was 0.006601, between family history and incidence. In fact, all 48 correlations had absolute values below 0.007. This is a useful finding about the data because the numerical columns show almost no linear relationship with one another across these comparisons.
+
+The eight risk labels are also represented in roughly equal proportions. Their mean recorded incidence values range from 495.9995 for Radiation to 502.9192 for Tobacco. This is a comparison of numerical entries in the file, not a comparison of disease risks among people.
+
+These results reinforce the need to establish the dataset's provenance. They do not contradict established evidence about cancer risk. There is no attempt to infer medical effects, estimate individual risk or treat repeated records as independent patient observations.
 
 ## Running the analysis
 
@@ -112,7 +120,7 @@ The results folder contains the following files:
 | associations.json | Complete association results |
 | correlations.svg | Fixed-scale correlation chart |
 
-The original audit, geographical preparation and coverage analysis passed on GitHub Actions. The extended association analysis is checked in the [latest workflow runs](https://github.com/LeonardLeo/Exploring-Global-Cancer-Patterns-and-Associated-Risk-Factors/actions).
+All seven automated tests and the complete Python analysis passed on GitHub Actions. The [verified full-data run](https://github.com/LeonardLeo/Exploring-Global-Cancer-Patterns-and-Associated-Risk-Factors/actions/runs/47640300770) contains the generated reports and charts. The published correlation chart uses the actual values from that run.
 
 ## How the code fits together
 
@@ -122,6 +130,7 @@ geography.py      Validates and prepares the country lookup
 summarise.py      Calculates descriptive summaries and creates a chart
 associations.py  Explores recorded numerical relationships
 test_*.py         Regression tests for each stage
+docs/             Chart based on verified analysis
 *.csv             Original data and geographical lookup files
 ```
 
