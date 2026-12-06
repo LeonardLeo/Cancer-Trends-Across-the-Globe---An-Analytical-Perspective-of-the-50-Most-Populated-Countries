@@ -1,0 +1,331 @@
+{
+  "rows": 160000,
+  "relationships": [
+    {
+      "factor": "Tobacco_Use_%",
+      "outcome": "Incidence",
+      "pearson_r": 0.001199
+    },
+    {
+      "factor": "Tobacco_Use_%",
+      "outcome": "Mortality",
+      "pearson_r": -0.000078
+    },
+    {
+      "factor": "Tobacco_Use_%",
+      "outcome": "Prevalence",
+      "pearson_r": 0.003421
+    },
+    {
+      "factor": "Alcohol_Consumption_Liters",
+      "outcome": "Incidence",
+      "pearson_r": -0.0031
+    },
+    {
+      "factor": "Alcohol_Consumption_Liters",
+      "outcome": "Mortality",
+      "pearson_r": 0.000417
+    },
+    {
+      "factor": "Alcohol_Consumption_Liters",
+      "outcome": "Prevalence",
+      "pearson_r": 0.000675
+    },
+    {
+      "factor": "Physical_Activity_%",
+      "outcome": "Incidence",
+      "pearson_r": -0.000117
+    },
+    {
+      "factor": "Physical_Activity_%",
+      "outcome": "Mortality",
+      "pearson_r": -0.000039
+    },
+    {
+      "factor": "Physical_Activity_%",
+      "outcome": "Prevalence",
+      "pearson_r": -0.001273
+    },
+    {
+      "factor": "Obesity_%",
+      "outcome": "Incidence",
+      "pearson_r": -0.003297
+    },
+    {
+      "factor": "Obesity_%",
+      "outcome": "Mortality",
+      "pearson_r": -0.002235
+    },
+    {
+      "factor": "Obesity_%",
+      "outcome": "Prevalence",
+      "pearson_r": 0.00674
+    },
+    {
+      "factor": "Air_Quality_Index",
+      "outcome": "Incidence",
+      "pearson_r": -0.001143
+    },
+    {
+      "factor": "Air_Quality_Index",
+      "outcome": "Mortality",
+      "pearson_r": 0.001594
+    },
+    {
+      "factor": "Air_Quality_Index",
+      "outcome": "Prevalence",
+      "pearson_r": -0.004642
+    },
+    {
+      "factor": "UV_Radiation",
+      "outcome": "Incidence",
+      "pearson_r": 0.001623
+    },
+    {
+      "factor": "UV_Radiation",
+      "outcome": "Mortality",
+      "pearson_r": 0.000081
+    },
+    {
+      "factor": "UV_Radiation",
+      "outcome": "Prevalence",
+      "pearson_r": 0.000457
+    },
+    {
+      "factor": "Family_History_%",
+      "outcome": "Incidence",
+      "pearson_r": 0.006601
+    },
+    {
+      "factor": "Family_History_%",
+      "outcome": "Mortality",
+      "pearson_r": -0.0026
+    },
+    {
+      "factor": "Family_History_%",
+      "outcome": "Prevalence",
+      "pearson_r": 0.001649
+    },
+    {
+      "factor": "Genetic_Mutation_%",
+      "outcome": "Incidence",
+      "pearson_r": -0.002167
+    },
+    {
+      "factor": "Genetic_Mutation_%",
+      "outcome": "Mortality",
+      "pearson_r": 0.003694
+    },
+    {
+      "factor": "Genetic_Mutation_%",
+      "outcome": "Prevalence",
+      "pearson_r": 0.001227
+    },
+    {
+      "factor": "Treatment_Coverage_%",
+      "outcome": "Incidence",
+      "pearson_r": -0.001891
+    },
+    {
+      "factor": "Treatment_Coverage_%",
+      "outcome": "Mortality",
+      "pearson_r": 0.004868
+    },
+    {
+      "factor": "Treatment_Coverage_%",
+      "outcome": "Prevalence",
+      "pearson_r": -0.000685
+    },
+    {
+      "factor": "Health_Expenditure_%GDP",
+      "outcome": "Incidence",
+      "pearson_r": -0.003139
+    },
+    {
+      "factor": "Health_Expenditure_%GDP",
+      "outcome": "Mortality",
+      "pearson_r": -0.001428
+    },
+    {
+      "factor": "Health_Expenditure_%GDP",
+      "outcome": "Prevalence",
+      "pearson_r": 0.003439
+    },
+    {
+      "factor": "Health_Infrastructure_Index",
+      "outcome": "Incidence",
+      "pearson_r": -0.002469
+    },
+    {
+      "factor": "Health_Infrastructure_Index",
+      "outcome": "Mortality",
+      "pearson_r": 0.002127
+    },
+    {
+      "factor": "Health_Infrastructure_Index",
+      "outcome": "Prevalence",
+      "pearson_r": 0.004415
+    },
+    {
+      "factor": "Urban_Population",
+      "outcome": "Incidence",
+      "pearson_r": -0.001568
+    },
+    {
+      "factor": "Urban_Population",
+      "outcome": "Mortality",
+      "pearson_r": -0.000248
+    },
+    {
+      "factor": "Urban_Population",
+      "outcome": "Prevalence",
+      "pearson_r": 0.001631
+    },
+    {
+      "factor": "Education_Index",
+      "outcome": "Incidence",
+      "pearson_r": 0.000046
+    },
+    {
+      "factor": "Education_Index",
+      "outcome": "Mortality",
+      "pearson_r": 0.001263
+    },
+    {
+      "factor": "Education_Index",
+      "outcome": "Prevalence",
+      "pearson_r": -0.001941
+    },
+    {
+      "factor": "GDP_per_Capita",
+      "outcome": "Incidence",
+      "pearson_r": -0.000596
+    },
+    {
+      "factor": "GDP_per_Capita",
+      "outcome": "Mortality",
+      "pearson_r": -0.003358
+    },
+    {
+      "factor": "GDP_per_Capita",
+      "outcome": "Prevalence",
+      "pearson_r": 0.00107
+    },
+    {
+      "factor": "Life_Expectancy",
+      "outcome": "Incidence",
+      "pearson_r": -0.000335
+    },
+    {
+      "factor": "Life_Expectancy",
+      "outcome": "Mortality",
+      "pearson_r": -0.003458
+    },
+    {
+      "factor": "Life_Expectancy",
+      "outcome": "Prevalence",
+      "pearson_r": -0.001078
+    },
+    {
+      "factor": "Population_Density",
+      "outcome": "Incidence",
+      "pearson_r": 0.001074
+    },
+    {
+      "factor": "Population_Density",
+      "outcome": "Mortality",
+      "pearson_r": 0.002768
+    },
+    {
+      "factor": "Population_Density",
+      "outcome": "Prevalence",
+      "pearson_r": -0.003241
+    }
+  ],
+  "risk_label_summaries": [
+    {
+      "risk_label": "Alcohol",
+      "records": 19931,
+      "mean_recorded_incidence": 500.2653,
+      "mean_recorded_mortality": 250.1686,
+      "mean_recorded_prevalence": 1057.6683
+    },
+    {
+      "risk_label": "Diet",
+      "records": 19811,
+      "mean_recorded_incidence": 497.9011,
+      "mean_recorded_mortality": 248.9733,
+      "mean_recorded_prevalence": 1050.894
+    },
+    {
+      "risk_label": "Genetic",
+      "records": 20228,
+      "mean_recorded_incidence": 499.0468,
+      "mean_recorded_mortality": 248.987,
+      "mean_recorded_prevalence": 1050.4477
+    },
+    {
+      "risk_label": "Inactivity",
+      "records": 19822,
+      "mean_recorded_incidence": 500.4295,
+      "mean_recorded_mortality": 249.0743,
+      "mean_recorded_prevalence": 1046.3439
+    },
+    {
+      "risk_label": "Obesity",
+      "records": 20067,
+      "mean_recorded_incidence": 500.7109,
+      "mean_recorded_mortality": 249.78,
+      "mean_recorded_prevalence": 1046.2351
+    },
+    {
+      "risk_label": "Pollution",
+      "records": 19957,
+      "mean_recorded_incidence": 500.0609,
+      "mean_recorded_mortality": 250.8664,
+      "mean_recorded_prevalence": 1047.3154
+    },
+    {
+      "risk_label": "Radiation",
+      "records": 19974,
+      "mean_recorded_incidence": 495.9995,
+      "mean_recorded_mortality": 248.4029,
+      "mean_recorded_prevalence": 1049.852
+    },
+    {
+      "risk_label": "Tobacco",
+      "records": 20210,
+      "mean_recorded_incidence": 502.9192,
+      "mean_recorded_mortality": 248.3141,
+      "mean_recorded_prevalence": 1050.2299
+    }
+  ],
+  "largest_absolute_correlations": [
+    {
+      "factor": "Obesity_%",
+      "outcome": "Prevalence",
+      "pearson_r": 0.00674
+    },
+    {
+      "factor": "Family_History_%",
+      "outcome": "Incidence",
+      "pearson_r": 0.006601
+    },
+    {
+      "factor": "Treatment_Coverage_%",
+      "outcome": "Mortality",
+      "pearson_r": 0.004868
+    },
+    {
+      "factor": "Air_Quality_Index",
+      "outcome": "Prevalence",
+      "pearson_r": -0.004642
+    },
+    {
+      "factor": "Health_Infrastructure_Index",
+      "outcome": "Prevalence",
+      "pearson_r": 0.004415
+    }
+  ],
+  "interpretation": "Descriptive associations within unverified records only. No inference about individual or national cancer risk."
+}
