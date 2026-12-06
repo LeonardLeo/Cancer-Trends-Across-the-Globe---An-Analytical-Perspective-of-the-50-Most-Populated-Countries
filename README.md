@@ -1,6 +1,6 @@
 # Exploring Global Cancer Patterns and Associated Risk Factors
 
-This project explores how cancer-related data can be organised and presented in Power BI. The original report brings together information about cancer types, age groups, countries, lifestyle factors and healthcare indicators. The accompanying Python analysis checks the underlying files and helps explain what can actually be learned from them.
+This project explores a dataset containing information about cancer types, age groups, countries, lifestyle factors and healthcare indicators. The aim is to see what could be learned from the relationships between these fields, and whether the data supports meaningful comparisons. The Python analysis begins by checking the source, then examines the distribution of records and the relationships between their numerical values.
 
 A useful starting question is whether the data supports the conclusions a reader might expect to draw. For example, comparing cancer rates across countries requires a clear definition of the population being studied. Studying changes over time requires dates. Neither requirement can be established from the supplied CSV, so this project explores the records themselves rather than presenting them as official cancer statistics.
 
@@ -73,13 +73,13 @@ The preparation script uses explicit name mappings and reads the coordinate colu
 
 A valid numerical range does not establish a correct geographical position. The precise coordinates have not been independently checked against an authoritative reference.
 
-## Opening the Power BI report
+## Looking for relationships in the data
 
-Download the [original PBIX file](Cancer%20Trends%20Across%20the%20Globe%20-%20An%20Analytical%20Perspective%20of%20the%2050%20Most%20Populated%20Countries.pbix) and open it in [Power BI Desktop](https://powerbi.microsoft.com/desktop/).
+A risk factor is something associated with a greater chance of an outcome. Establishing that relationship in a medical study requires more than comparing two columns in a spreadsheet. Here, the goal is narrower: to see whether numerical fields such as recorded tobacco use or physical activity move together with the recorded outcome fields.
 
-Power BI allows a reader to filter charts and explore different parts of a dataset. The existing report is retained as the original visual exploration. The newer Python scripts are separate from the PBIX and do not automatically update its data model, measures or maps.
+The association analysis uses Pearson correlation, a number between minus one and plus one. A positive value means the two variables tend to increase together, a negative value means they tend to move in opposite directions, and a value near zero means there is little linear relationship in the recorded values. A value near zero does not rule out nonlinear patterns. The analysis also groups records by the supplied risk factor labels and calculates their descriptive means.
 
-The report has not been opened or retested in Power BI Desktop during this review. Existing national totals, geographic positions and any interpretation of the data as real health statistics need to be reconsidered before using the report publicly.
+The results are saved as a table and a chart. The chart uses the full correlation scale so that very small relationships do not appear larger than they are. There is no attempt to infer medical effects, estimate individual risk or treat repeated records as independent patient observations.
 
 ## Running the analysis
 
@@ -88,13 +88,14 @@ Python 3.11 was used for testing. The scripts use the Python standard library, s
 Clone the repository, open a terminal in its root folder and run:
 
 ```bash
-python -m unittest -v test_audit test_geography test_summarise
+python -m unittest -v test_audit test_geography test_summarise test_associations
 python audit.py --expect-original
 python geography.py
 python summarise.py
+python associations.py
 ```
 
-The first command checks the code using small controlled examples. The next three execute the analysis against the complete original dataset and its two geographical lookup files.
+The first command checks the code using small controlled examples. The next four execute the analysis against the complete original dataset and its two geographical lookup files.
 
 The results folder contains the following files:
 
@@ -106,8 +107,12 @@ The results folder contains the following files:
 | age_cancer_coverage.csv | Counts and descriptive means by age and cancer label |
 | coverage_summary.json | Machine-readable summary |
 | coverage.svg | Generated record coverage chart |
+| correlations.csv | Numerical associations between recorded factors and outcomes |
+| risk_label_summary.csv | Group counts and descriptive means |
+| associations.json | Complete association results |
+| correlations.svg | Fixed-scale correlation chart |
 
-All six automated tests and the complete Python workflow passed on GitHub Actions. The [execution logs](https://github.com/LeonardLeo/Exploring-Global-Cancer-Patterns-and-Associated-Risk-Factors/actions/runs/47639279106) record the actual results, and the uploaded artifact contains the generated files.
+The original audit, geographical preparation and coverage analysis passed on GitHub Actions. The extended association analysis is checked in the [latest workflow runs](https://github.com/LeonardLeo/Exploring-Global-Cancer-Patterns-and-Associated-Risk-Factors/actions).
 
 ## How the code fits together
 
@@ -115,9 +120,9 @@ All six automated tests and the complete Python workflow passed on GitHub Action
 audit.py          Checks the main dataset and verifies source identity
 geography.py      Validates and prepares the country lookup
 summarise.py      Calculates descriptive summaries and creates a chart
+associations.py  Explores recorded numerical relationships
 test_*.py         Regression tests for each stage
 *.csv             Original data and geographical lookup files
-*.pbix            Original Power BI report
 ```
 
 The scripts are kept separate so that a reader can understand one stage without needing to understand the entire project.
