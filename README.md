@@ -41,7 +41,7 @@ The Python audit checks the exact bytes of the source against its original Git i
 | Distinct country, age, cancer and risk label combinations | 20,389 |
 | Label combinations appearing more than once | 20,330 |
 
-The historical project name referred to the 50 most populated countries, but the source contains 51 country labels. It does not include a reference population ranking that explains this selection. The current title therefore avoids specifying a population ranking.
+The dataset contains 51 country labels. The selection criteria and population rankings are not documented, so the analysis does not assume that these are the world's most populous countries.
 
 Life expectancy and GDP per capita vary between records for all 51 countries. This makes it particularly important not to assume that each row is a separate national measurement or patient record. Repeated label combinations are common, although no two complete rows are identical.
 
