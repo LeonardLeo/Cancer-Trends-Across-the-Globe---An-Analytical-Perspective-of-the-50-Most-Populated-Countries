@@ -75,6 +75,35 @@ def check(countries, continent_path, coordinates_path):
     return report
 
 
+# Explicit names found in both original lookup files. Never fuzzy-match silently.
+ALIASES = {"DR Congo": "Congo - Kinshasa", "United Kingdom": "UK", "United States": "US"}
+
+
+def prepare_lookup(countries, continent_path, coordinates_path):
+    """Prepare a separate lookup with the observed coordinate columns reversed."""
+    continents, _ = lookup(continent_path)
+    coordinates, _ = lookup(coordinates_path)
+    result = []
+    for country in sorted(set(countries)):
+        name = ALIASES.get(country, country)
+        c, g = continents.get(name, []), coordinates.get(name, [])
+        if len(c) != 1 or len(g) != 1:
+            raise ValueError(f"Lookup for {country} is missing or ambiguous")
+        # The original Australia's row is (-25.274398, 133.775136) under
+        # (longitude, latitude), for example. Interpret it as (latitude, longitude).
+        latitude = float(g[0]["longitude"])
+        longitude = float(g[0]["latitude"])
+        if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+            raise ValueError(f"Coordinates outside valid ranges for {country}")
+        if not c[0]["Continent"].strip():
+            raise ValueError(f"No continent code for {country}")
+        result.append({
+            "country": country, "lookup_name": name, "continent_code": c[0]["Continent"],
+            "latitude": latitude, "longitude": longitude,
+        })
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", type=Path, default=Path("results/data_audit.json"))
@@ -88,6 +117,15 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
+    corrected = prepare_lookup(original["label_counts"]["Country"], "countries and continents.csv",
+                               "Countries Longitude and Latitude.csv")
+    with (args.output.parent / "country_lookup.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=corrected[0].keys())
+        writer.writeheader()
+        writer.writerows(corrected)
+    print(json.dumps({"derived_lookup_rows": len(corrected), "aliases": ALIASES,
+                      "coordinate_orientation": "original longitude used as latitude and vice versa",
+                      "note": "Coordinate ranges checked; exact geographic positions not independently verified."}, indent=2))
 
 
 if __name__ == "__main__":

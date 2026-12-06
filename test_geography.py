@@ -2,10 +2,23 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from geography import check
+from geography import check, prepare_lookup
 
 
 class GeographyTests(unittest.TestCase):
+    def test_prepare_lookup(self):
+        with tempfile.TemporaryDirectory() as folder:
+            c = Path(folder) / "continents.csv"
+            g = Path(folder) / "coordinates.csv"
+            c.write_text("name,Continent\nUK,EU\nAustralia,OC\n")
+            g.write_text("name,longitude,latitude\nUK,55,-3\nAustralia,-25,133\n")
+            rows = prepare_lookup(["United Kingdom", "Australia"], c, g)
+            self.assertEqual(rows[0]["latitude"], -25)
+            self.assertEqual(rows[0]["longitude"], 133)
+            self.assertEqual(rows[1]["lookup_name"], "UK")
+            with self.assertRaises(ValueError):
+                prepare_lookup(["Missing"], c, g)
+
     def test_exact_joins_and_range_checks(self):
         with tempfile.TemporaryDirectory() as folder:
             c = Path(folder) / "continents.csv"
