@@ -1,0 +1,24 @@
+name: Audit original cancer dataset
+on:
+  push:
+    branches: [portfolio/cancer-data-audit]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_audit
+      - run: python audit.py --expect-original
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cancer-original-data-audit
+          path: results/data_audit.json
