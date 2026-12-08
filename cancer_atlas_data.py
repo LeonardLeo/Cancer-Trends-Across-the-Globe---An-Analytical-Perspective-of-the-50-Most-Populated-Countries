@@ -79,6 +79,18 @@ def build(path=Path("global_cancer_predictions.csv"),root=Path("results")):
         counts=defaultdict(int)
         for row in data["cells"]: counts[row[i]]+=row[4]
         if dict(counts)!=audit["label_counts"][k]: raise ValueError("Label count mismatch")
+    means={tuple(c[:4]):c[4:] for c in data["mean_cells"]}
+    for v in assoc["risk_label_summaries"]:
+        expected=[v[f"mean_recorded_{k.lower()}"] for k in OUTCOMES]
+        actual=means[("","","",v["risk_label"])]
+        if any(abs(a-b)>5.01e-5 for a,b in zip(actual,expected)):
+            raise ValueError("Risk group mean reconciliation failed")
+    coverage=json.loads((root/"coverage_summary.json").read_text())
+    for v in coverage["cells"]:
+        expected=[v[f"mean_recorded_{k.lower()}"] for k in OUTCOMES]
+        actual=means[("",v["age_group"],v["cancer_type"],"")]
+        if any(abs(a-b)>5.01e-5 for a,b in zip(actual,expected)):
+            raise ValueError("Age/cancer mean reconciliation failed")
     existing={(v["factor"],v["outcome"]):v["pearson_r"] for v in assoc["relationships"]}
     for v in data["relationships"]:
         if v["pooled"] is None or abs(v["pooled"]-existing[(v["factor"],v["outcome"])])>5.01e-7:
