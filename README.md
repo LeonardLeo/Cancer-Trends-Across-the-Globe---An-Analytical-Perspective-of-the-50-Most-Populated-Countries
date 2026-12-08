@@ -1,143 +1,129 @@
 # Exploring Global Cancer Patterns and Associated Risk Factors
 
-This project explores a dataset containing information about cancer types, age groups, countries, lifestyle factors and healthcare indicators. The aim is to see what could be learned from the relationships between these fields, and whether the data supports meaningful comparisons. The Python analysis begins by checking the source, then examines the distribution of records and the relationships between their numerical values.
+Across 160,000 records, none of the 48 numerical associations between the supplied factor and outcome fields had an absolute Pearson correlation as large as 0.007. That remained true after centering the values within each country label. The project examines the coverage and structure of the dataset alongside these relationships, with particular attention to what the records can establish.
 
-A useful starting question is whether the data supports the conclusions a reader might expect to draw. For example, comparing cancer rates across countries requires a clear definition of the population being studied. Studying changes over time requires dates. Neither requirement can be established from the supplied CSV, so this project explores the records themselves rather than presenting them as official cancer statistics.
+![Cancer Record Atlas showing record coverage, filters and risk-label distribution](docs/screenshots/desktop-coverage.jpg)
 
-## Understanding the dataset
+[Relationships](docs/screenshots/desktop-relationships.jpg) | [Source audit](docs/screenshots/desktop-quality.jpg)
 
-The original `global_cancer_predictions.csv` contains 160,000 records and 23 columns. Each record has a country, age group, cancer label and risk factor label, followed by numerical values describing outcomes and other characteristics.
+Mobile: [Record coverage](docs/screenshots/mobile-coverage.jpg) | [Relationships](docs/screenshots/mobile-relationships.jpg) | [Source audit](docs/screenshots/mobile-quality.jpg)
 
-In epidemiology, incidence normally refers to new cases over a specified period, mortality to deaths, and prevalence to existing cases within a population. The supplied file does not explain whether its three outcome fields represent counts, rates or generated values. Their units and population denominators are not established.
+## Understanding the source
 
-| Group | Examples |
-| --- | --- |
-| Demographic and geographical information | Country, Age_Group |
-| Cancer and risk labels | Cancer_Type, Risk_Factors |
-| Outcome fields | Incidence, Mortality, Prevalence |
-| Lifestyle and environment | Tobacco use, alcohol consumption, physical activity, obesity, air quality and UV radiation |
-| Healthcare | Health expenditure, treatment coverage and infrastructure |
-| Economic and social indicators | GDP per capita, education index, life expectancy and population density |
+The original `global_cancer_predictions.csv` has 23 columns covering country labels, age groups, cancer labels, risk labels and numerical fields relating to outcomes, lifestyle, healthcare and socioeconomic conditions.
 
-For example, the first row carries the labels Turkey, age 15 to 24, Lung and Obesity. Its incidence field contains 44 and its mortality field contains 457. Without knowing the units and the populations involved, it would be wrong to describe these values as 44 new cases and 457 deaths in that demographic.
+The observation process, source provider, population denominators and units of the incidence, mortality and prevalence fields are not established. The file also has no observation date. Its rows must not be interpreted as individual patients, confirmed cancer cases or official national statistics.
 
-The filename refers to predictions, but the source does not establish how those predictions were produced or validated. Whether the data represents real observations, simulations or another type of generated record remains unconfirmed.
-
-## Checking the original files
-
-The Python audit checks the exact bytes of the source against its original Git identifier. It then reads every row and examines the column structure, missing values, numerical fields and exact duplicates.
-
-| Check | Result |
+| Data characteristic | Result |
 | --- | ---: |
 | Records | 160,000 |
-| Columns | 23 |
 | Country labels | 51 |
 | Age groups | 5 |
 | Cancer labels | 10 |
-| Risk factor labels | 8 |
+| Risk labels | 8 |
+| Distinct four-label combinations | 20,389 |
+| Combinations occurring more than once | 20,330 |
 | Exact duplicate rows | 0 |
-| Missing values detected | 0 |
-| Invalid numerical values detected | 0 |
-| Distinct country, age, cancer and risk label combinations | 20,389 |
-| Label combinations appearing more than once | 20,330 |
+| Missing values | 0 |
+| Invalid numerical values | 0 |
 
-The dataset contains 51 country labels. The selection criteria and population rankings are not documented, so the analysis does not assume that these are the world's most populous countries.
+The audit preserves the original files and checks their Git blob fingerprints. Repeated label combinations are retained because they are not necessarily duplicate observations.
 
-Life expectancy and GDP per capita vary between records for all 51 countries. This makes it particularly important not to assume that each row is a separate national measurement or patient record. Repeated label combinations are common, although no two complete rows are identical.
+## Record coverage
 
-There is no date or year column. The project is therefore about exploring the supplied records, not establishing historical trends in cancer incidence.
+The atlas contains an interactive matrix of the 50 age-group and cancer-label combinations. Country and risk-label filters change the matrix; selecting a cell sets the age and cancer filters. Country counts, risk-label shares and recorded outcome means respond to all four filters.
 
-## Exploring age groups and cancer labels
+Across the entire dataset, the 50 age/cancer cells contain between 3,071 and 3,308 rows each. The eight risk labels are also represented in similar proportions.
 
-The summary script groups the original records by age and cancer label. This helps a reader see how much of the file belongs to each combination.
+| Risk label | Rows |
+| --- | ---: |
+| Alcohol | 19,931 |
+| Diet | 19,811 |
+| Genetic | 20,228 |
+| Inactivity | 19,822 |
+| Obesity | 20,067 |
+| Pollution | 19,957 |
+| Radiation | 19,974 |
+| Tobacco | 20,210 |
 
-All 50 combinations of the five age groups and ten cancer labels are present. The smallest contains 3,071 rows and the largest contains 3,308. For example, there are 3,308 rows labelled Neuroblastoma and age 65 or over. That number describes the contents of the file, not the number of older adults affected by neuroblastoma.
+These counts describe the composition of the file. The relatively even coverage cannot establish that the underlying conditions or risk factors are equally common in the population.
 
-The [complete verified analysis](https://github.com/LeonardLeo/Exploring-Global-Cancer-Patterns-and-Associated-Risk-Factors/actions/runs/47639279106) includes a generated chart and a CSV of the counts and arithmetic means of the three outcome fields. The means describe recorded numerical values only. They should not be interpreted as comparable national cancer rates.
+The coverage explorer aggregates counts by the four label dimensions and precomputes arithmetic outcome means for all filter combinations containing at least ten rows. Means are omitted for smaller groups. This limits direct disclosure of small-group values but does not guarantee anonymisation, including against differencing across overlapping groups.
 
-## Preparing the geographical information
+## Numerical relationships
 
-The two other CSV files contain country names, continent codes and coordinates. A map needs a reliable connection between those files and the main dataset. Different names for the same country can leave records unmatched. Incorrectly ordered coordinates can place a country in the wrong part of the world.
+![Pooled and within-country correlations with an explicitly labelled detailed country-correlation scale](docs/screenshots/desktop-relationships.jpg)
 
-The geographical audit found three country labels that did not match either lookup directly:
+I examined 16 numerical factors against the three outcome fields, producing 48 pooled Pearson correlations. All 48 had an absolute value below 0.007.
 
-| Main dataset | Lookup name |
+| Recorded factor | Outcome field | Pooled Pearson r |
+| --- | --- | ---: |
+| Obesity | Prevalence | 0.006740 |
+| Family history | Incidence | 0.006601 |
+| Treatment coverage | Mortality | 0.004868 |
+| Air quality index | Prevalence | -0.004642 |
+| Health infrastructure index | Prevalence | 0.004415 |
+
+The table is ordered by absolute correlation, not medical importance.
+
+### Accounting for country-label means
+
+A pooled correlation can reflect differences between groups rather than relationships within those groups. I therefore centered both numerical variables within each country label and calculated the correlation using the centered observations.
+
+For a factor x and outcome y, the method subtracts the corresponding country-label means from each recorded value before calculating Pearson r. Equivalently, it pools the within-group sums of squared deviations and cross-products. It does not average the 51 separate country correlations.
+
+The largest absolute centered correlation was 0.006788, again between obesity and prevalence. The corresponding pooled value was 0.006740, a difference of approximately 0.000048. Centering did not reveal a substantial linear relationship in these data.
+
+The atlas also displays separate correlations for each country label. For the obesity and prevalence fields, those values range from approximately -0.0323 to 0.0493. The user can retain the full correlation scale or explicitly switch the country chart to a narrower scale to inspect that variation. Any points outside the selected display range are counted and reported.
+
+The analysis is descriptive. Centering does not account for other confounding variables, establish independent observations or test medical effects. Near-zero correlations in this file do not contradict established research about cancer risk.
+
+## Source and geographical checks
+
+![Source audit showing data integrity and country lookup reconciliation](docs/screenshots/desktop-quality.jpg)
+
+The two accompanying geographical lookup files require additional preparation. Three labels do not match directly:
+
+| Source label | Lookup label |
 | --- | --- |
 | DR Congo | Congo - Kinshasa |
 | United Kingdom | UK |
 | United States | US |
 
-The audit also found 13 matching records with latitude values outside the valid range. Australia's original row provides a useful illustration. The file stores minus 25.274398 under longitude and 133.775136 under latitude. These values are consistent with the two column headings having been reversed.
+Thirteen directly matched coordinates have latitude values outside the valid range. The supplied Australian row, for instance, stores -25.274398 under longitude and 133.775136 under latitude. The preparation script reads those columns in the reversed order and applies the three explicit name mappings. All 51 derived lookup labels have coordinates within the numerical latitude and longitude ranges. Their precise positions have not been independently verified.
 
-The preparation script uses explicit name mappings and reads the coordinate columns in the corrected order. It produces a separate lookup with all 51 country labels and checks the numerical coordinate ranges. The original files are preserved.
-
-A valid numerical range does not establish a correct geographical position. The precise coordinates have not been independently checked against an authoritative reference.
-
-## Looking for relationships in the data
-
-A risk factor is something associated with a greater chance of an outcome. Establishing that relationship in a medical study requires more than comparing two columns in a spreadsheet. Here, the goal is narrower: to see whether numerical fields such as recorded tobacco use or physical activity move together with the recorded outcome fields.
-
-The association analysis uses Pearson correlation, a number between minus one and plus one. A positive value means the two variables tend to increase together, a negative value means they tend to move in opposite directions, and a value near zero means there is little linear relationship in the recorded values. A value near zero does not rule out nonlinear patterns. The analysis also groups records by the supplied risk factor labels and calculates their descriptive means.
-
-The results are saved as a table and a chart. The chart uses the full correlation scale so that very small relationships do not appear larger than they are.
-
-![Correlation matrix calculated from the complete original dataset](docs/correlations.svg)
-
-The largest absolute correlation was 0.006740, between the recorded obesity and prevalence fields. The next was 0.006601, between family history and incidence. In fact, all 48 correlations had absolute values below 0.007. This is a useful finding about the data because the numerical columns show almost no linear relationship with one another across these comparisons.
-
-The eight risk labels are also represented in roughly equal proportions. Their mean recorded incidence values range from 495.9995 for Radiation to 502.9192 for Tobacco. This is a comparison of numerical entries in the file, not a comparison of disease risks among people.
-
-These results reinforce the need to establish the dataset's provenance. They do not contradict established evidence about cancer risk. There is no attempt to infer medical effects, estimate individual risk or treat repeated records as independent patient observations.
+The audit also found multiple recorded life-expectancy values and multiple GDP-per-capita values within every country label. That makes it especially important to avoid treating the rows as independent national measurements.
 
 ## Running the analysis
 
-Python 3.11 was used for testing. The scripts use the Python standard library, so no additional packages are required.
-
-Clone the repository, open a terminal in its root folder and run:
+The analytical scripts use the Python standard library. Python 3.11 is used in the automated workflow.
 
 ```bash
-python -m unittest -v test_audit test_geography test_summarise test_associations
+python -m unittest -v test_audit test_geography test_summarise test_associations test_cancer_atlas
 python audit.py --expect-original
 python geography.py
 python summarise.py
 python associations.py
+python cancer_atlas.py
 ```
 
-The first command checks the code using small controlled examples. The next four execute the analysis against the complete original dataset and its two geographical lookup files.
+Open `results/atlas.html` locally in a browser. The report runs offline.
 
-The results folder contains the following files:
-
-| Output | Contents |
+| File | Purpose |
 | --- | --- |
-| data_audit.json | Source identity, ranges, missing values and group counts |
-| geography_audit.json | Original matching and coordinate problems |
-| country_lookup.csv | Derived country lookup |
-| age_cancer_coverage.csv | Counts and descriptive means by age and cancer label |
-| coverage_summary.json | Machine-readable summary |
-| coverage.svg | Generated record coverage chart |
-| correlations.csv | Numerical associations between recorded factors and outcomes |
-| risk_label_summary.csv | Group counts and descriptive means |
-| associations.json | Complete association results |
-| correlations.svg | Fixed-scale correlation chart |
+| `audit.py` | Source identity, schema and record integrity |
+| `geography.py` | Lookup matching and coordinate checks |
+| `summarise.py` | Age and cancer-label coverage summaries |
+| `associations.py` | Pooled correlations and risk-label summaries |
+| `cancer_atlas_data.py` | Filter aggregates and within-country correlation calculations |
+| `cancer_atlas.py` | Interactive report generator |
+| `results/atlas.json` | Aggregated report data |
+| `results/atlas.html` | Offline report |
 
-All seven automated tests and the complete Python analysis passed on GitHub Actions. The [verified full-data run](https://github.com/LeonardLeo/Exploring-Global-Cancer-Patterns-and-Associated-Risk-Factors/actions/runs/47640300770) contains the generated reports and charts. The published correlation chart uses the actual values from that run.
+The original Power BI report is retained. The atlas reconciles its row counts, risk-label and age/cancer means, and pooled correlations against the earlier analytical scripts. The [recorded association results](docs/verified-associations.json) are available for reference.
 
-## How the code fits together
+The [automated validation](https://github.com/LeonardLeo/Exploring-Global-Cancer-Patterns-and-Associated-Risk-Factors/actions/runs/47967625115) passed all 12 Python tests, the complete original-data pipeline and Chromium browser checks at 1366 and 390 pixels. The screenshots were captured from that run.
 
-```text
-audit.py          Checks the main dataset and verifies source identity
-geography.py      Validates and prepares the country lookup
-summarise.py      Calculates descriptive summaries and creates a chart
-associations.py  Explores recorded numerical relationships
-test_*.py         Regression tests for each stage
-docs/             Chart based on verified analysis
-*.csv             Original data and geographical lookup files
-```
+## Limitations
 
-The scripts are kept separate so that a reader can understand one stage without needing to understand the entire project.
-
-## What the analysis can and cannot establish
-
-A credible comparison of cancer incidence between countries requires verified figures, a defined observation period, appropriate population denominators and often age-standardised rates. A study of trends requires repeated measurements across time. Examining whether a risk factor contributes to cancer requires a suitable study design and consideration of other variables that might explain an association.
-
-Those requirements cannot be established from this file alone. The useful outcome here is a reproducible reporting and data-validation workflow, with a clear distinction between the contents of a dataset and conclusions that can legitimately be drawn from it.
+The source and redistribution terms remain unverified. There are no established population denominators, measurement units or observation dates. The file does not support estimates of cancer incidence by country, time trends, individual disease risk or causal conclusions. The value of the analysis is in exploring the supplied records and checking the assumptions required to interpret them.
