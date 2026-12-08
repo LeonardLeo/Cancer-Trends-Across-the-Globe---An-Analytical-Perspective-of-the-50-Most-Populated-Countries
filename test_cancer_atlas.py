@@ -1,5 +1,5 @@
 import unittest
-from cancer_atlas_data import corr,centered,moments
+from cancer_atlas_data import corr,centered,moments,aggregate_means
 from cancer_atlas import render
 
 class AtlasTests(unittest.TestCase):
@@ -13,3 +13,10 @@ class AtlasTests(unittest.TestCase):
         self.assertGreater(corr(moments(groups[0]+groups[1],"x","y")),0)
     def test_escape(self):
         self.assertIn(r"\u003c/script>",render({"x":"</script>"}))
+
+    def test_small_group_means_omitted(self):
+        cube={("A","x","y","z"):[1,1.,2.,3.],("A","x","y","w"):[10,50.,60.,70.]}
+        values={tuple(c[:4]):c[4:] for c in aggregate_means(cube)}
+        self.assertNotIn(("A","x","y","z"),values)
+        self.assertEqual(values[("A","x","y","w")],[5.,6.,7.])
+        self.assertAlmostEqual(values[("A","x","y","")][0],51/11)

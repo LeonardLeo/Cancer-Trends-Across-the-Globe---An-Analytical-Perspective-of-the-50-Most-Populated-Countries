@@ -27,6 +27,18 @@ def moments(rows, factor, outcome):
     return [len(x),math.fsum(x),math.fsum(y),math.fsum(v*v for v in x),
             math.fsum(v*v for v in y),math.fsum(a*b for a,b in zip(x,y))]
 
+MIN_MEAN_ROWS=10
+
+def aggregate_means(cube):
+    """Only release means for sufficiently populated, selected filter combinations."""
+    sums=defaultdict(lambda:[0,0.,0.,0.])
+    for key,values in cube.items():
+        for mask in range(16):
+            group=tuple(v if mask & (1<<i) else "" for i,v in enumerate(key))
+            a=sums[group]
+            for i,v in enumerate(values): a[i]+=v
+    return [[*k,*[v/a[0] for v in a[1:]]] for k,a in sorted(sums.items()) if a[0]>=MIN_MEAN_ROWS]
+
 def analyse(path):
     cube=defaultdict(lambda:[0,0.,0.,0.])
     by_country=defaultdict(list); all_rows=[]
@@ -51,7 +63,7 @@ def analyse(path):
                 "within":centered([s for _,s in groups]),
                 "countries":[{"country":k,"n":s[0],"r":corr(s)} for k,s in groups]})
     labels=[sorted({k[i] for k in cube}) for i in range(4)]
-    return {"labels":labels,"cells":[[*k,*v] for k,v in sorted(cube.items())],
+    return {"labels":labels,"cells":[[*k,v[0]] for k,v in sorted(cube.items())], "mean_cells":aggregate_means(cube), "min_mean_rows":MIN_MEAN_ROWS,
         "rows":len(all_rows),"relationships":relationships}
 
 def build(path=Path("global_cancer_predictions.csv"),root=Path("results")):
